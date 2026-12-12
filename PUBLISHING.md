@@ -3,9 +3,9 @@
 ## Prerequisites Checklist
 
 - [x] Sonatype Central account created at [central.sonatype.com](https://central.sonatype.com)
-- [ ] Namespace `io.github.rylxes` verified
-- [ ] GPG key generated and published
-- [ ] Maven `settings.xml` configured with Central Portal token
+- [x] Namespace `io.github.rylxes` verified
+- [x] GPG key generated and published
+- [x] Maven `settings.xml` configured with Central Portal token
 
 ---
 
@@ -81,11 +81,15 @@ Replace `YOUR_TOKEN_USERNAME` and `YOUR_TOKEN_PASSWORD` with the values from Ste
 ./deploy.sh "feat: initial Maven Central release" --deploy-central
 ```
 
-Or manually:
+Or manually, from a terminal where gpg-agent can show its passphrase prompt (unlock the key first, then deploy):
 
 ```bash
-./mvnw clean deploy -Prelease
+echo test | gpg --clearsign > /dev/null
+./mvnw clean deploy -Prelease -DskipTests --batch-mode
 ```
+
+The release profile passes `--pinentry-mode loopback`, so every file is signed with the passphrase gpg-agent
+cached when you unlocked the key.
 
 This will:
 1. Run tests
@@ -103,7 +107,7 @@ First deployment takes ~10–30 minutes to appear on Maven Central.
 | Issue | Fix |
 |---|---|
 | `No GPG key found` | Run `gpg --list-keys` to verify the key exists |
-| `gpg: signing failed: No pinentry` | `brew install pinentry-mac` then add `pinentry-program /opt/homebrew/bin/pinentry-mac` to `~/.gnupg/gpg-agent.conf` |
+| `gpg: signing failed: No pinentry` | `brew install pinentry-mac` then add `pinentry-program /opt/homebrew/bin/pinentry-mac` to `~/.gnupg/gpg-agent.conf`. Run the deploy in your own terminal, not a sandboxed one, and unlock the key first (`echo test \| gpg --clearsign > /dev/null`) |
 | `401 Unauthorized` | Check `~/.m2/settings.xml` server id matches `central` |
 | `Namespace not verified` | Go to central.sonatype.com → Namespaces and complete verification |
 
