@@ -1,0 +1,3 @@
+com.github.rylxes.softdelete.config.SoftDeleteAutoConfiguration
+com.github.rylxes.softdelete.config.SoftDeleteServicesAutoConfiguration
+com.github.rylxes.softdelete.actuator.SoftDeleteActuatorAutoConfiguration
