@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 — unreleased
+## 2.0.0
 
 ### Upgrading
 
@@ -40,3 +40,5 @@
 
 - Multi-module build (`softdelete-core`, `softdelete-spring-boot2`, `softdelete-spring-boot3`, starters),
   mirror check, CI on JDK 17 and 21, Boot 3.5 profile, Docker MySQL validation harness (`validation/`).
+- Release profile: GPG signing uses loopback pinentry (plugin 3.2.7) and publishing uses
+  central-publishing-maven-plugin 0.11.0, matching the SigNoz starter.
