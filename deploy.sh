@@ -137,14 +137,14 @@ if [ "$DO_MAVEN" = true ]; then
         ok "Pre-flight checks passed"
 
         info "Building, signing, and uploading to Maven Central..."
-        ./mvnw clean deploy
+        ./mvnw clean deploy -Prelease
         ok "Deployed to Maven Central!"
         echo ""
         warn "It may take 10-30 minutes for the artifact to appear on search.maven.org"
     else
         # ── Install locally ──────────────────────────────────
         info "Installing to local Maven repo..."
-        ./mvnw clean install -Dgpg.skip=true
+        ./mvnw clean install
         ok "Installed to ~/.m2/repository"
     fi
     echo ""
@@ -156,11 +156,11 @@ if [ "$DO_MAVEN" = true ]; then
     echo "═══════════════════════════════════════════════════════════"
     echo -e "  ${GREEN}All done!${NC}"
     echo ""
-    echo "  Add to consumer's pom.xml:"
+    echo "  Add to consumer's pom.xml (Boot 3; use spring-boot2-softdelete-starter on Boot 2):"
     echo ""
     echo "    <dependency>"
     echo "        <groupId>$GROUP_ID</groupId>"
-    echo "        <artifactId>spring-boot-softdelete</artifactId>"
+    echo "        <artifactId>spring-boot3-softdelete-starter</artifactId>"
     echo "        <version>$VERSION</version>"
     echo "    </dependency>"
     echo ""

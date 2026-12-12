@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.rylxes</groupId>
+        <artifactId>spring-boot-softdelete-parent</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <!-- The 1.x coordinate. Maven follows the relocation to the Boot 3 starter. -->
+    <artifactId>spring-boot-softdelete</artifactId>
+    <packaging>pom</packaging>
+    <name>Spring Boot Soft Delete (relocated)</name>
+    <description>Relocated to io.github.rylxes:spring-boot3-softdelete-starter.</description>
+
+    <distributionManagement>
+        <relocation>
+            <artifactId>spring-boot3-softdelete-starter</artifactId>
+            <message>Use spring-boot3-softdelete-starter (Boot 3) or spring-boot2-softdelete-starter (Boot 2).</message>
+        </relocation>
+    </distributionManagement>
+</project>

@@ -84,7 +84,7 @@ Replace `YOUR_TOKEN_USERNAME` and `YOUR_TOKEN_PASSWORD` with the values from Ste
 Or manually:
 
 ```bash
-./mvnw clean deploy
+./mvnw clean deploy -Prelease
 ```
 
 This will:
@@ -106,3 +106,11 @@ First deployment takes ~10–30 minutes to appear on Maven Central.
 | `gpg: signing failed: No pinentry` | `brew install pinentry-mac` then add `pinentry-program /opt/homebrew/bin/pinentry-mac` to `~/.gnupg/gpg-agent.conf` |
 | `401 Unauthorized` | Check `~/.m2/settings.xml` server id matches `central` |
 | `Namespace not verified` | Go to central.sonatype.com → Namespaces and complete verification |
+
+## 2.x layout
+
+Since 2.0.0 the build is multi-module. `-Prelease` signs and publishes every module:
+`softdelete-core`, `softdelete-spring-boot2`, `softdelete-spring-boot3`, the two starters
+(`spring-boot2-softdelete-starter`, `spring-boot3-softdelete-starter`) and the relocation POM that keeps
+the 1.x coordinate `spring-boot-softdelete` pointing at the Boot 3 starter.
+

@@ -1,0 +1,17 @@
+# MySQL 8 for the soft-delete validation harness. Test-only credentials.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: softdelete-validation-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: validation
+    ports:
+      - "33071:3306"
+    command: ["--default-time-zone=+00:00"]
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pvalidation"]
+      interval: 3s
+      timeout: 3s
+      retries: 40

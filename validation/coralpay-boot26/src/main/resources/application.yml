@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:33071/coralpay
+    username: root
+    password: validation
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create
